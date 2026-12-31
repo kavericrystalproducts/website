@@ -50,6 +50,291 @@
 .thumb img{display:block}
 .thumb-play{position:absolute;right:3px;bottom:3px;background:#211829d9;color:#fff;border-radius:10px;padding:2px 5px;font-size:9px}
 
+
+/* Responsive YouTube embeds: keep the player inside the square product media area. */
+.product-video-frame{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;aspect-ratio:1/1;border:0!important;background:#17131b;position:absolute;inset:0}
+.video-tile.playing{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block;padding:0}
+.video-tile.playing:after{display:none}
+.cover.video-playing .cover-nav,.cover.video-playing .cover-count{display:none!important}
+@media(max-width:520px){.cover{aspect-ratio:1/1;min-height:0}.video-tile{min-height:0}.video-play{width:58px;height:58px;font-size:27px}.video-label{font-size:10px;letter-spacing:.7px}}
+
+
+/* Simple, accessible product video action: no embedded player inside the card image. */
+.watch-video{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;border:0;border-top:1px solid #e8e1eb;border-bottom:1px solid #e8e1eb;background:#f5f0f7;color:#392447;font:700 13px Arial,sans-serif;letter-spacing:.45px;cursor:pointer}
+.watch-video:focus-visible,.btn:focus-visible,.cover-nav:focus-visible,.gallery-nav:focus-visible{outline:3px solid #a887bf;outline-offset:3px}
+.watch-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#392447;color:#fff;font-size:12px;padding-left:2px}
+.watch-arrow{margin-left:auto;font-size:24px;font-weight:400;line-height:1}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr;gap:18px}
+ .wrap{padding:25px 14px 48px}
+ .cover{aspect-ratio:1/1}
+ .body{padding:16px}
+ .name{font-size:20px}
+ .weight{font-size:13px;padding:9px 12px}
+ .sale{font-size:29px}
+ .mrp{font-size:19px}
+ .price-label{font-size:10px}
+ .mrp-label{font-size:9px}
+ .off{font-size:11px;padding:7px 10px}
+ .saving{font-size:12px}
+ .btn{min-height:54px;font-size:13px;letter-spacing:1px}
+ .watch-video{min-height:56px;font-size:14px}
+ .cover-nav{width:44px;height:44px;font-size:28px}
+ .cover-count{font-size:11px;padding:6px 10px}
+}
+
+
+/* Mobile-first product detail modal: visible close control and no sideways overflow. */
+.modal{z-index:1000;overscroll-behavior:contain}
+.box{overflow:visible}
+.close{display:flex;flex-direction:row;gap:5px;min-width:76px;height:42px;padding:0 10px;border-radius:24px;background:#fff;color:#241a2a;border:1px solid #d8cedd;box-shadow:0 3px 16px #0003}
+.close span{font-size:27px;line-height:1}
+.close small{font:700 10px Arial,sans-serif;letter-spacing:.5px}
+.stage{position:relative;overflow:hidden}
+.stage iframe.product-video-frame{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;display:block}
+.stage.landscape-video{aspect-ratio:16/9;width:100%;background:#111}
+@media(max-width:600px){
+ .modal{padding:0;display:none;align-items:flex-start;justify-content:center}
+ .modal.open{display:flex}
+ .box{width:100%;max-width:none;min-height:100dvh;margin:0;padding:64px 14px 24px;border-radius:0;overflow:visible}
+ .close{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:1100;min-width:82px;height:44px;background:#fff;box-shadow:0 3px 18px #0005}
+ .detail{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+ .gallery{width:100%;min-width:0}
+ .stage{width:100%;aspect-ratio:1/1;max-height:none}
+ .stage.landscape-video{aspect-ratio:16/9}
+ .stage img{object-fit:contain;background:#17131b}
+ .gallery-nav{width:44px;height:44px}
+ .thumbs{padding:3px 2px 7px;gap:8px;scrollbar-width:thin}
+ .thumb{width:64px;height:64px;flex:0 0 64px}
+ .info{padding:8px 2px 20px}
+ .info h3{font-size:25px;margin:8px 0 12px}
+ .info .prices{margin-top:16px}
+ .info .btn{min-height:54px;font-size:13px;margin-top:18px}
+ .info .weight{font-size:13px}
+ .swipe-hint{font-size:12px;padding:5px 0}
+}
+
+
+/* Stable YouTube player frame for standard videos and Shorts embeds. */
+.stage.landscape-video{position:relative;width:100%;aspect-ratio:16/9;height:auto;max-height:none;overflow:hidden;background:#111}
+.stage.landscape-video iframe.product-video-frame{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important}
+@media(max-width:600px){
+ .stage.landscape-video{width:100%;aspect-ratio:16/9;height:auto;max-height:none}
+ .stage.landscape-video iframe.product-video-frame{width:100%!important;height:100%!important}
+}
+
+
+/* Dedicated 16:9 video popup, separate from the product photo gallery. */
+.video-modal{display:none;position:fixed;inset:0;z-index:1200;background:rgba(15,11,18,.88);padding:20px;align-items:center;justify-content:center;overflow:auto}
+.video-modal.open{display:flex}
+.video-modal-panel{position:relative;width:min(900px,100%);background:#fff;border-radius:14px;padding:24px;box-shadow:0 24px 80px #0007}
+.video-modal-panel h3{font:24px Georgia,serif;color:#30213a;margin:4px 100px 18px 0}
+.video-modal-close{position:absolute;top:14px;right:14px;z-index:3;display:flex;align-items:center;gap:6px;height:42px;padding:0 13px;border:1px solid #ddd4e2;border-radius:24px;background:#fff;color:#241a2a;font-weight:700;cursor:pointer}
+.video-modal-close span{font:700 10px Arial,sans-serif;letter-spacing:.5px}
+.video-modal-frame{position:relative;width:100%;aspect-ratio:16/9;background:#100d12;overflow:hidden;border-radius:8px}
+.video-modal-frame iframe.video-popup-iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important;display:block!important}
+.video-modal-panel{width:min(480px,100%);padding:20px}
+.video-modal-panel h3{margin:4px 100px 14px 0}
+@media(max-width:600px){
+ .video-modal{padding:10px}
+ .video-modal-panel{width:100%;max-width:440px;padding:58px 12px 14px}
+ .video-modal-panel h3{font-size:18px;margin:0 95px 10px 0}
+}
+@media(max-width:600px){
+ .video-modal{padding:14px}
+ .video-modal-panel{width:100%;padding:58px 12px 14px;border-radius:12px}
+ .video-modal-panel h3{font-size:19px;margin:0 0 12px}
+ .video-modal-close{top:10px;right:10px;height:40px}
+ .video-modal-frame{width:min(100%,380px);aspect-ratio:9/16;max-height:72dvh;border-radius:8px}
+}
+
+
+/* Fast YouTube facade: show the poster immediately and load the heavy iframe only after Play. */
+.video-modal-frame{position:relative;width:min(100%,420px);aspect-ratio:9/16;height:auto;max-height:72dvh;margin:0 auto;background:#100d12;overflow:hidden;border-radius:10px;isolation:isolate}
+.video-popup-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.video-popup-play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border:0;border-radius:14px;background:#e62117;color:white;font-size:28px;cursor:pointer;box-shadow:0 5px 20px #0007}
+.video-popup-hint{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);padding:7px 12px;border-radius:20px;background:#17131bd9;color:white;font:700 11px Arial,sans-serif;letter-spacing:.7px;white-space:nowrap;cursor:pointer}
+.video-modal-frame iframe.video-popup-iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important;display:block!important}
+@media(max-width:600px){.video-popup-play{width:68px;height:50px}.video-popup-hint{font-size:10px;bottom:9px}}
+
+
+/* Full-bleed portrait playback: native Drive MP4 fills the entire 9:16 popup. */
+.video-modal-frame{width:min(100%,420px)!important;aspect-ratio:9/16!important;height:auto!important;max-height:78dvh!important;margin:0 auto!important;background:#08070a!important;overflow:hidden!important;position:relative!important}
+.video-modal-frame video.video-popup-native{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;background:#08070a!important;display:block!important}
+.video-modal-frame iframe.video-popup-iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important;display:block!important}
+.video-load-error{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;font:14px/1.6 Arial,sans-serif;background:#17131b}
+@media(max-width:600px){
+ .video-modal{padding:8px!important}
+ .video-modal-panel{width:min(100%,440px)!important;max-width:440px!important;padding:58px 10px 12px!important}
+ .video-modal-frame{width:min(100%,400px)!important;max-height:78dvh!important}
+ .video-modal-close{top:9px!important;right:9px!important}
+}
+
+
+.video-modal-frame iframe.video-popup-native-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important;display:block!important;background:#08070a}
+
+
+/* VIDEO POPUP — desktop */
+.video-modal{z-index:1200}
+.video-modal-panel{width:min(900px,100%);max-width:900px;padding:24px}
+.video-modal-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  height:auto;
+  max-height:78vh;
+  margin:0 auto;
+  overflow:hidden;
+  border-radius:10px;
+  background:#08070a;
+}
+.video-modal-frame iframe{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  border:0!important;
+  display:block!important;
+}
+
+/* VIDEO POPUP — dedicated phone layout */
+@media only screen and (max-width: 600px){
+  .video-modal{
+    position:fixed!important;
+    inset:0!important;
+    display:none;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:12px!important;
+    overflow-y:auto!important;
+    background:rgba(10,8,12,.94)!important;
+  }
+  .video-modal.open{display:flex!important}
+  .video-modal-panel{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:min(100%,430px)!important;
+    max-width:430px!important;
+    max-height:calc(100dvh - 24px)!important;
+    margin:auto!important;
+    padding:58px 12px 14px!important;
+    overflow:visible!important;
+    border-radius:16px!important;
+    background:#19171b!important;
+  }
+  .video-modal-panel h3{
+    flex:0 0 auto!important;
+    margin:0 88px 12px 2px!important;
+    color:#fff!important;
+    font-size:18px!important;
+    line-height:1.3!important;
+  }
+  .video-modal-close{
+    position:absolute!important;
+    top:10px!important;
+    right:10px!important;
+    z-index:10!important;
+    min-width:78px!important;
+    height:40px!important;
+  }
+  .video-modal-frame{
+    flex:0 1 auto!important;
+    width:min(100%,390px)!important;
+    aspect-ratio:9/16!important;
+    height:auto!important;
+    max-height:calc(100dvh - 125px)!important;
+    margin:0 auto!important;
+    border-radius:9px!important;
+    background:#08070a!important;
+  }
+  .video-modal-frame iframe{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    object-fit:contain!important;
+  }
+}
+
+
+/* Final player sizing override: desktop landscape, phone portrait. */
+.video-modal-frame{
+ position:relative!important;
+ width:100%!important;
+ aspect-ratio:16/9!important;
+ height:auto!important;
+ max-height:78vh!important;
+ margin:0 auto!important;
+ overflow:hidden!important;
+ background:#050505!important;
+}
+.video-modal-frame iframe.video-popup-iframe,
+.video-modal-frame iframe.video-popup-native-frame{
+ position:absolute!important;
+ left:0!important;top:0!important;
+ width:100%!important;height:100%!important;
+ min-width:100%!important;min-height:100%!important;
+ max-width:none!important;max-height:none!important;
+ border:0!important;display:block!important;
+}
+@media only screen and (max-width:600px){
+ .video-modal{padding:10px!important;align-items:center!important;justify-content:center!important}
+ .video-modal-panel{
+  width:min(100%,430px)!important;max-width:430px!important;
+  max-height:calc(100dvh - 20px)!important;
+  padding:58px 12px 14px!important;
+  margin:auto!important;
+ }
+ .video-modal-panel h3{font-size:18px!important;margin:0 92px 12px 2px!important}
+ .video-modal-frame,
+ .video-modal-frame.mobile-portrait{
+  width:min(100%,390px)!important;
+  aspect-ratio:9/16!important;
+  height:auto!important;
+  max-height:calc(100dvh - 130px)!important;
+  margin:0 auto!important;
+ }
+ .video-modal-frame iframe.video-popup-iframe,
+ .video-modal-frame iframe.video-popup-native-frame{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;
+  max-width:none!important;max-height:none!important;
+ }
+ .video-modal-close{top:9px!important;right:9px!important}
+}
+
+
+/* Product photo framing: retain the original zoom/crop, backed off by 10%. */
+.cover{
+  overflow:hidden!important;
+}
+.cover>img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  transform:scale(.9)!important;
+  transform-origin:center center!important;
+}
+.card:hover .cover>img{
+  transform:scale(.9)!important;
+}
+@media(max-width:520px){
+  .cover>img{
+    object-fit:cover!important;
+    transform:scale(.9)!important;
+  }
+  .card:hover .cover>img{
+    transform:scale(.9)!important;
+  }
+}
+
 </style></head><body>
 
 <div class="announce">A CURATED COLLECTION OF NATURAL AMETHYST GEODES · DIRECT WHATSAPP ENQUIRIES</div>
@@ -59,7 +344,15 @@
 <div class="trust"><div>◇<b>REAL PRODUCT PHOTOS</b><span>Photos of listed pieces</span></div><div>✓<b>DIRECT ASSISTANCE</b><span>Talk to us on WhatsApp</span></div><div>▣<b>NO ONLINE PAYMENT</b><span>Enquire before ordering</span></div><div>✧<b>CAREFUL PACKING</b><span>Handled with care</span></div></div></main>
 <section class="wrap" style="padding-top:0"><h2 style="font:22px Georgia">Shop Amethyst Geodes at Kaveri Crystal Products</h2><p style="max-width:850px;color:var(--muted);font-size:12px;line-height:1.8">Discover individual amethyst geodes with their own natural crystal formations. Browse available pieces, compare product weight and sale prices, and view the photographs before contacting Kaveri Crystal Products for availability. We serve crystal enthusiasts and resellers looking for amethyst geodes in India. Product availability and prices are subject to confirmation.</p></section><footer><b style="font:18px Georgia">KAVERI CRYSTAL PRODUCTS</b><br>Natural crystals · Thoughtfully selected<br>For availability and order assistance, contact us on WhatsApp.</footer>
 <div class="notice-backdrop" id="firstVisitNotice" role="dialog" aria-modal="true" aria-labelledby="noticeTitle"><div class="notice-card"><div class="notice-mark">✦</div><h3 id="noticeTitle">Before you shop</h3><p class="notice-copy">Please confirm availability of the selected unit with us before paying.<br><br>Click the right arrow on a product to view its video.</p><h3 class="notice-subtitle">Delivery charges</h3><p class="notice-copy">Delivery charges of <strong>₹120 per kg</strong> will be charged extra.</p><button type="button" id="noticeOkay">GOT IT</button></div></div>
-<div class="modal" id="modal"><div class="box"><button class="close" type="button" onclick="closeModal()" aria-label="Close product details">×</button><div class="detail"><div class="gallery"><div class="stage" id="stage"></div><button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous image">‹</button><button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next image">›</button><div class="thumbs" id="thumbs"></div><div class="swipe-hint">← Swipe or use arrows to view more photos →</div></div><div class="info" id="info"></div></div></div></div>
+<div class="modal" id="modal"><div class="box"><button class="close" type="button" onclick="closeModal()" aria-label="Close product details"><span aria-hidden="true">×</span><small>CLOSE</small></button><div class="detail"><div class="gallery"><div class="stage" id="stage"></div><button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous image">‹</button><button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next image">›</button><div class="thumbs" id="thumbs"></div><div class="swipe-hint">← Swipe or use arrows to view more photos →</div></div><div class="info" id="info"></div></div></div>
+</div>
+<div class="video-modal" id="videoModal" aria-hidden="true">
+ <div class="video-modal-panel" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+  <button class="video-modal-close" id="videoModalClose" type="button" aria-label="Close video">× <span>CLOSE</span></button>
+  <h3 id="videoModalTitle">Product video</h3>
+  <div class="video-modal-frame" id="videoModalFrame"></div>
+ </div>
+</div>
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbwNuAHZe7NSI3f0WZCrKoYwnXElltA2ItZP18epaMe4akg6tkAO3McJQq0jBGtdx9wU/exec';
 const WHATSAPP_NUMBER='917626999369';
@@ -98,14 +391,8 @@ function driveImageFallback(img){
 }
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function youtubeEmbed(url){
- const s=String(url||'').trim(); if(!s)return '';
- let id='';
- try{
-  const u=new URL(s);
-  if(u.hostname.includes('youtu.be')) id=u.pathname.split('/').filter(Boolean)[0]||'';
-  else if(u.hostname.includes('youtube.com')) id=u.searchParams.get('v')||((u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)||[])[1]||'');
- }catch(e){}
- return id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&playsinline=1':s;
+ const id=youtubeId(url);
+ return id?'https://www.youtube.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&controls=1&rel=0&modestbranding=1':String(url||'').trim();
 }
 
 function youtubeId(url){
@@ -113,22 +400,43 @@ function youtubeId(url){
  try{const u=new URL(s);if(u.hostname.includes('youtu.be'))return u.pathname.split('/').filter(Boolean)[0]||'';if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||((u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)||[])[1]||'')}catch(e){}
  return '';
 }
+
+function driveFileId(url){
+ const s=String(url||'').trim();
+ try{
+  const u=new URL(s);
+  if(!u.hostname.includes('drive.google.com'))return '';
+  return (u.pathname.match(/\/file\/d\/([^/]+)/)||[])[1]||u.searchParams.get('id')||'';
+ }catch(e){return ''}
+}
+function driveDirectVideo(url){
+ const id=driveFileId(url);
+ return id?'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id):'';
+}
 function youtubeThumb(url){
  const id=youtubeId(url);return id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg':'';
 }
-function youtubeFrame(url,title){
- const f=document.createElement('iframe');f.src=youtubeEmbed(url)+'&autoplay=1';f.title=title||'Product video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.style='width:100%;height:100%;min-height:320px;border:0;background:#17131b';return f;
+function youtubeFrame(url,title,autoplay=true){
+ const f=document.createElement('iframe');
+ f.className='product-video-frame';
+ f.src=youtubeEmbed(url)+(autoplay?'&autoplay=1':'');
+ f.title=title||'Product video';
+ f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ f.allowFullscreen=true;
+ f.setAttribute('loading','lazy');
+ return f;
 }
 
 function wa(p){let msg=`Hi Kaveri Crystal Products! I would like to check availability of this Amethyst Geode.\nSKU: ${p.sku}\nWeight: ${p.weight}\nSale Price: ${money(p.price)}\nPlease confirm availability.`;window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener')}
-function show(p){
+function show(p,openVideo=false){
  let media=[...(p.images||[])];if(!media.length&&p.image)media=[p.image];if(p.video)media.push({video:p.video});
- let stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs'),index=0;
+ let stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs'),index=openVideo&&p.video?media.length-1:0;
  function render(){
   if(!media.length){stage.innerHTML='<div style="color:#777;font-size:12px">No product photos available</div>';return}
   const m=media[index];stage.innerHTML='';
+  stage.classList.remove('short-video','landscape-video');
   if(typeof m==='string'){let i=new Image();i.src=m;i.alt='Amethyst geode '+p.sku+' photo '+(index+1);i.onerror=()=>driveImageFallback(i);stage.appendChild(i)}
-  else{stage.appendChild(youtubeFrame(m.video,'Amethyst geode '+p.sku+' product video'))}
+  else{stage.classList.add('landscape-video');stage.appendChild(youtubeFrame(m.video,'Amethyst geode '+p.sku+' product video',false))}
   [...thumbs.children].forEach((b,i)=>b.classList.toggle('active',i===index));
   document.getElementById('galleryPrev').style.display=media.length>1?'flex':'none';
   document.getElementById('galleryNext').style.display=media.length>1?'flex':'none';
@@ -146,30 +454,95 @@ function show(p){
  document.getElementById('modalCheck').onclick=()=>wa(p);
  document.getElementById('modal').classList.add('open');render();
 }
-function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('stage').innerHTML=''}
+function closeModal(){document.getElementById('modal').classList.remove('open');let stage=document.getElementById('stage');stage.innerHTML='';stage.classList.remove('short-video','landscape-video')}
+function openVideoPopup(p){
+ const modal=document.getElementById('videoModal');
+ const frame=document.getElementById('videoModalFrame');
+ document.getElementById('videoModalTitle').textContent='Amethyst Geode · '+p.sku;
+ frame.innerHTML='';
+ frame.classList.remove('mobile-portrait');
+ const driveSrc=driveDirectVideo(p.video);
+ if(driveSrc){
+  const id=driveFileId(p.video);
+  const player=document.createElement('iframe');
+  player.className='video-popup-native-frame';
+  player.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
+  player.title='Amethyst Geode '+p.sku+' product video';
+  player.allow='autoplay; fullscreen';
+  player.allowFullscreen=true;
+  player.setAttribute('loading','eager');
+  frame.appendChild(player);
+ }else{
+  const videoId=youtubeId(p.video);
+  const poster=document.createElement('img');
+  poster.className='video-popup-poster';
+  poster.alt='Amethyst Geode '+p.sku+' video preview';
+  poster.loading='eager';
+  poster.src=videoId?'https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/hqdefault.jpg':'';
+  poster.onerror=()=>{poster.src=videoId?'https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/mqdefault.jpg':''};
+  const play=document.createElement('button');
+  play.type='button';play.className='video-popup-play';play.setAttribute('aria-label','Play product video');play.innerHTML='▶';
+  const hint=document.createElement('span');hint.className='video-popup-hint';hint.textContent='TAP TO PLAY VIDEO';
+  const start=()=>{
+   frame.innerHTML='';
+   const player=youtubeFrame(p.video,'Amethyst Geode '+p.sku+' product video',true);
+   player.classList.add('video-popup-iframe');
+   if(window.matchMedia('(max-width: 600px)').matches) frame.classList.add('mobile-portrait');
+   frame.appendChild(player);
+  };
+  play.onclick=start;poster.onclick=start;hint.onclick=start;
+  frame.append(poster,play,hint);
+ }
+ modal.classList.add('open');
+ modal.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ document.getElementById('videoModalClose').focus();
+}
+function closeVideoPopup(){
+ const modal=document.getElementById('videoModal');
+ modal.classList.remove('open');
+ modal.setAttribute('aria-hidden','true');
+ document.getElementById('videoModalFrame').innerHTML='';
+ document.body.style.overflow='';
+}
+document.getElementById('videoModalClose').onclick=closeVideoPopup;
+document.getElementById('videoModal').addEventListener('click',e=>{if(e.target.id==='videoModal')closeVideoPopup()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideoPopup()});
+
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function card(p){
  let el=document.createElement('article');el.className='card';
- let media=(p.images||[]).filter(x=>typeof x==='string'&&x);if(!media.length&&p.image)media=[p.image];if(p.video)media.push({video:p.video});
+ let photos=(p.images||[]).filter(x=>typeof x==='string'&&x);
+ if(!photos.length&&p.image)photos=[p.image];
+ let hasVideo=!!p.video;
  let off=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
  let saving=p.mrp>p.price?p.mrp-p.price:0;
  let cover=document.createElement('div');cover.className='cover';
- let img=document.createElement('img');img.src=typeof media[0]==='string'?media[0]:'';img.alt='Amethyst Geode '+p.sku;img.loading='lazy';img.onerror=()=>driveImageFallback(img);cover.appendChild(img);
+ let img=document.createElement('img');img.src=photos[0]||'';img.alt='Amethyst Geode '+p.sku;img.loading='lazy';img.onerror=()=>driveImageFallback(img);cover.appendChild(img);
  let index=0;
- const displayMedia=()=>{const m=media[index];cover.querySelectorAll('.video-tile,.cover-video').forEach(x=>x.remove());if(typeof m==='string'){img.style.display='block';img.src=m;img.dataset.fallbackTried='';img.dataset.original='';}else if(m&&m.video){img.style.display='none';let tile=document.createElement('div');tile.className='video-tile';let poster=youtubeThumb(m.video);if(poster){let thumb=document.createElement('img');thumb.className='video-poster';thumb.src=poster;thumb.alt='Video thumbnail for '+p.sku;thumb.onerror=()=>{thumb.style.display='none'};tile.appendChild(thumb)}let play=document.createElement('button');play.type='button';play.className='video-play';play.setAttribute('aria-label','Play product video');play.textContent='▶';let label=document.createElement('span');label.className='video-label';label.textContent='PLAY PRODUCT VIDEO';tile.append(play,label);play.onclick=e=>{e.stopPropagation();tile.innerHTML='';tile.appendChild(youtubeFrame(m.video,'Amethyst geode '+p.sku+' product video'));tile.classList.add('playing')};tile.onclick=e=>{if(e.target===tile||e.target===label){e.stopPropagation();play.click()}};cover.insertBefore(tile,cover.firstChild);}};
- displayMedia();
- if(media.length>1){
+ if(photos.length>1){
   let prev=document.createElement('button');prev.className='cover-nav cover-prev';prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label','Previous product photo');
   let next=document.createElement('button');next.className='cover-nav cover-next';next.type='button';next.textContent='›';next.setAttribute('aria-label','Next product photo');
-  let count=document.createElement('span');count.className='cover-count';count.textContent='1 / '+media.length;
-  const go=n=>{index=(n+media.length)%media.length;displayMedia();count.textContent=(index+1)+' / '+media.length};
+  let count=document.createElement('span');count.className='cover-count';count.textContent='1 / '+photos.length;
+  const go=n=>{index=(n+photos.length)%photos.length;img.src=photos[index];img.dataset.fallbackTried='';img.dataset.original='';count.textContent=(index+1)+' / '+photos.length};
   prev.onclick=e=>{e.stopPropagation();go(index-1)};
   next.onclick=e=>{e.stopPropagation();go(index+1)};
   cover.append(prev,next,count);
  }
+ cover.onclick=()=>show(p,false);
+ let videoLink='';
+ if(hasVideo){
+  videoLink=document.createElement('button');videoLink.type='button';videoLink.className='watch-video';videoLink.innerHTML='<span class="watch-icon">▶</span><span>WATCH PRODUCT VIDEO</span><span class="watch-arrow">›</span>';
+  videoLink.setAttribute('aria-label','Watch product video for '+p.sku);
+  videoLink.onclick=e=>{
+  e.stopPropagation();
+  const url=String(p.video||'').trim();
+  if(url) window.open(url,'_blank','noopener,noreferrer');
+};
+ }
  el.innerHTML=`<div class="body"><div class="sku">${esc(p.sku)}</div><div class="name">Amethyst Geode</div><div class="weight">WEIGHT&nbsp; · &nbsp;${esc(p.weight)}</div><div class="prices"><span class="sale-wrap"><span class="price-label">SALE PRICE</span><span class="sale">${money(p.price)}</span></span>${p.mrp>p.price?`<span class="mrp-wrap"><span class="mrp-label">MRP</span><span class="mrp">${money(p.mrp)}</span></span><span class="off">${off}% OFF</span>`:''}</div>${saving?`<p class="saving">You save ${money(saving)}</p>`:''}<button class="btn">CHECK AVAILABILITY</button></div>`;
  el.insertBefore(cover,el.firstChild);
- cover.onclick=()=>show(p);
+ if(hasVideo)el.insertBefore(videoLink,el.children[1]);
  el.querySelector('.btn').onclick=()=>wa(p);
  return el
 }
