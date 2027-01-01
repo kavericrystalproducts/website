@@ -335,6 +335,78 @@
   }
 }
 
+
+/* SOLD product treatment: muted photograph with a warm off-white stamp. */
+.card.sold-card{border-color:#ded9d4;background:#f7f5f1}
+.card.sold-card .cover img{
+  filter:grayscale(1) saturate(.25)!important;
+  opacity:.72;
+}
+.sold-overlay{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(247,245,240,.34);
+  pointer-events:none;
+}
+.sold-overlay span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 27px;
+  border:2px solid #554b4b;
+  border-radius:4px;
+  background:rgba(250,248,243,.94);
+  color:#40393a;
+  font:800 22px/1 Arial,sans-serif;
+  letter-spacing:4px;
+  transform:rotate(-10deg);
+  box-shadow:0 3px 14px #21182920;
+}
+.sold-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#e8e4df!important;
+  color:#514b4a!important;
+  border:1px solid #d7d0c9!important;
+  cursor:default!important;
+  pointer-events:none;
+}
+
+
+/* Collection availability counter and more readable weight badge */
+.count{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:9px 14px!important;
+ border:1px solid #ded2e5!important;
+ border-radius:9px!important;
+ background:#f4eff7!important;
+ color:#4c3658!important;
+ font-size:15px!important;
+ line-height:1.25!important;
+ font-weight:750!important;
+ letter-spacing:.15px!important;
+ white-space:nowrap!important;
+}
+.weight{
+ font-size:14px!important;
+ font-weight:750!important;
+ padding:9px 12px!important;
+ letter-spacing:.25px!important;
+}
+@media(max-width:600px){
+ .heading{align-items:center!important;gap:10px!important}
+ .heading h2{font-size:clamp(25px,6vw,32px)!important}
+ .count{font-size:13px!important;padding:8px 10px!important}
+ .weight{font-size:13px!important;padding:9px 11px!important}
+}
+
 </style></head><body>
 
 <div class="announce">A CURATED COLLECTION OF NATURAL AMETHYST GEODES · DIRECT WHATSAPP ENQUIRIES</div>
@@ -354,7 +426,7 @@
  </div>
 </div>
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbwNuAHZe7NSI3f0WZCrKoYwnXElltA2ItZP18epaMe4akg6tkAO3McJQq0jBGtdx9wU/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbwIrrxFpF5-hlu_JwTbX2Sfh45YOyGzIPp6rM8i4YAcIfACUvsiBuB6RdLtH0hPKjjm/exec';
 const WHATSAPP_NUMBER='917626999369';
 function api(q){
  return new Promise((resolve,reject)=>{
@@ -511,7 +583,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideoPopup()});
 
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function card(p){
- let el=document.createElement('article');el.className='card';
+ const isSold=String(p.status||'').trim().toUpperCase()==='SOLD';
+ let el=document.createElement('article');el.className='card'+(isSold?' sold-card':'');
  let photos=(p.images||[]).filter(x=>typeof x==='string'&&x);
  if(!photos.length&&p.image)photos=[p.image];
  let hasVideo=!!p.video;
@@ -519,6 +592,12 @@ function card(p){
  let saving=p.mrp>p.price?p.mrp-p.price:0;
  let cover=document.createElement('div');cover.className='cover';
  let img=document.createElement('img');img.src=photos[0]||'';img.alt='Amethyst Geode '+p.sku;img.loading='lazy';img.onerror=()=>driveImageFallback(img);cover.appendChild(img);
+ if(isSold){
+  let sold=document.createElement('div');
+  sold.className='sold-overlay';
+  sold.innerHTML='<span>SOLD</span>';
+  cover.appendChild(sold);
+ }
  let index=0;
  if(photos.length>1){
   let prev=document.createElement('button');prev.className='cover-nav cover-prev';prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label','Previous product photo');
@@ -540,10 +619,10 @@ function card(p){
   if(url) window.open(url,'_blank','noopener,noreferrer');
 };
  }
- el.innerHTML=`<div class="body"><div class="sku">${esc(p.sku)}</div><div class="name">Amethyst Geode</div><div class="weight">WEIGHT&nbsp; · &nbsp;${esc(p.weight)}</div><div class="prices"><span class="sale-wrap"><span class="price-label">SALE PRICE</span><span class="sale">${money(p.price)}</span></span>${p.mrp>p.price?`<span class="mrp-wrap"><span class="mrp-label">MRP</span><span class="mrp">${money(p.mrp)}</span></span><span class="off">${off}% OFF</span>`:''}</div>${saving?`<p class="saving">You save ${money(saving)}</p>`:''}<button class="btn">CHECK AVAILABILITY</button></div>`;
+ el.innerHTML=`<div class="body"><div class="sku">${esc(p.sku)}</div><div class="name">Amethyst Geode</div><div class="weight">WEIGHT&nbsp; · &nbsp;${esc(p.weight)}</div><div class="prices"><span class="sale-wrap"><span class="price-label">SALE PRICE</span><span class="sale">${money(p.price)}</span></span>${p.mrp>p.price?`<span class="mrp-wrap"><span class="mrp-label">MRP</span><span class="mrp">${money(p.mrp)}</span></span><span class="off">${off}% OFF</span>`:''}</div>${saving?`<p class="saving">You save ${money(saving)}</p>`:''}${isSold?'<div class="btn sold-button" aria-label="Sold">SOLD</div>':'<button class="btn">CHECK AVAILABILITY</button>'}</div>`;
  el.insertBefore(cover,el.firstChild);
  if(hasVideo)el.insertBefore(videoLink,el.children[1]);
- el.querySelector('.btn').onclick=()=>wa(p);
+ if(!isSold)el.querySelector('.btn').onclick=()=>wa(p);
  return el
 }
 async function load(firstLoad=false){
@@ -551,11 +630,13 @@ async function load(firstLoad=false){
   try{
     let d=await api({action:'list'});
     if(!d.ok)throw Error(d.error||'Could not load products');
-    let ps=(d.products||[]).filter(p=>String(p.status).toUpperCase()!=='SOLD');
+    let ps=(d.products||[]).filter(p=>!['INACTIVE','HIDDEN'].includes(String(p.status||'').trim().toUpperCase()));
     grid.innerHTML='';
     ps.forEach(p=>grid.appendChild(card(p)));
     if(!ps.length)grid.innerHTML='<div class="empty">New geodes coming soon. Please check back shortly.</div>';
-    document.getElementById('count').textContent=ps.length+' individual pieces';
+    const totalItems=ps.length;
+    const remainingItems=ps.filter(p=>String(p.status||'').trim().toUpperCase()!=='SOLD').length;
+    document.getElementById('count').textContent=remainingItems+' / '+totalItems+' pcs left';
   }catch(e){
     grid.innerHTML=`<div class="empty">${esc(e.message)}<br><br>Please check the Apps Script Web App deployment (Execute as: Me; access: Anyone).</div>`;
     document.getElementById('count').textContent='Connection required';
